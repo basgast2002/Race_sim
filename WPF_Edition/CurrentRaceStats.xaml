@@ -1,0 +1,45 @@
+﻿<Window
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WPF_Edition" xmlns:Model="clr-namespace:Model;assembly=Model"
+        d:DataContext="RaceDataContext" x:Class="WPF_Edition.CurrentRaceStats"
+
+        mc:Ignorable="d"
+        Title="CurrentRaceStats" Height="450" Width="800">
+    <Window.DataContext>
+        <local:RaceDataContext />
+    </Window.DataContext>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition />
+            <ColumnDefinition />
+            <ColumnDefinition />
+        </Grid.ColumnDefinitions>
+        <DockPanel Grid.Column="0">
+            <Label DockPanel.Dock="Top" Content="Frog On Round:" />
+            <ListView Margin="10" IsEnabled="False" ItemsSource="{Binding FrogRounds, Mode=OneWay}">
+                <ListView.DataContext>
+                    <local:RaceDataContext />
+                </ListView.DataContext>
+            </ListView>
+        </DockPanel>
+        <DockPanel Grid.Column="1">
+            <Label DockPanel.Dock="Top" Content="Total Time On Break:" />
+            <ListView Margin="10" IsSynchronizedWithCurrentItem="False" ItemsSource="{Binding TimesBroken, Mode=OneWay}">
+                <ListView.DataContext>
+                    <local:RaceDataContext />
+                </ListView.DataContext>
+            </ListView>
+        </DockPanel>
+        <DockPanel Grid.Column="2">
+            <Label DockPanel.Dock="Top" Content="Seconds In River" />
+            <ListView Margin="10" ItemsSource="{Binding SectionTimes, Mode=OneWay}">
+                <ListView.DataContext>
+                    <local:RaceDataContext />
+                </ListView.DataContext>
+            </ListView>
+        </DockPanel>
+    </Grid>
+</Window>

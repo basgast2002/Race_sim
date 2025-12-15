@@ -1,0 +1,23 @@
+﻿<Window x:Class="WPF_Edition.CompetitionPartStats"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WPF_Edition"
+        mc:Ignorable="d"
+        Title="CompetitionPartStats" Height="450" Width="800">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition />
+            <ColumnDefinition />
+        </Grid.ColumnDefinitions>
+        <DockPanel Grid.Column="0">
+            <Label DockPanel.Dock="Top" Content="Points Per Froggeh" />
+            <ListView Margin="10" ItemsSource="{Binding AllPoints, Mode=OneWay}" />
+        </DockPanel>
+        <DockPanel Grid.Column="1">
+            <Label DockPanel.Dock="Top" Content="Winner is =" />
+            <Label DockPanel.Dock="Top" Content="{Binding BestFroggeh, Mode=OneWay}" />
+        </DockPanel>
+    </Grid>
+</Window>
